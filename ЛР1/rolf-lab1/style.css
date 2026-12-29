@@ -1,0 +1,114 @@
+/* Пять основных цветов + оттенок hover с https://www.rolf.ru/,
+   проверены 30.09.2026. Красный — fill SVG-логотипа .the-header-nav__logo.
+   Источники: .the-header, .default, body, .main-slider__button
+   и .ui-button--primary:hover. Подробности — в ЗАЩИТА.md. */
+:root {
+  --white: #ffffff;
+  --background: #f2f1f6;
+  --text: #222222;
+  --primary: #79b829;
+  --primary-hover: #639820;
+  --red: #e52521;
+}
+
+/* border-box включает padding и border в заданную ширину элемента. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  /* Локальный шрифт: страница открывается без интернета. */
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+a { color: inherit; }
+button { font: inherit; }
+.container { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+/* Скругление шапки взято у .the-header сайта РОЛЬФ. */
+.site-header { background: var(--white); border-radius: 0 0 25px 25px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 96px; }
+.brand { color: var(--red); font-size: 30px; font-weight: 900; letter-spacing: -1.5px; text-decoration: none; }
+.brand span { color: var(--primary); }
+nav { display: flex; gap: 8px; }
+/* padding и radius — как у .the-header-nav__item на сайте. */
+.nav-link { padding: 8px 16px; border-radius: 25px; text-decoration: none; }
+.nav-link:hover { background: var(--background); }
+.lab-number, .breadcrumb, .keyboard-hint, .footer { font-size: 12px; }
+.breadcrumb { margin: 30px 0; }
+.breadcrumb span { margin: 0 12px; }
+
+/* Собственная компоновка лабораторной; это не копия всей страницы РОЛЬФ. */
+.workspace { display: grid; grid-template-columns: 1fr 440px; align-items: center; gap: 72px; padding: 8px 0 48px; }
+.eyebrow { margin: 0 0 20px; padding-left: 12px; border-left: 3px solid var(--red); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+h1 { margin: 0; font-size: clamp(40px, 4.5vw, 60px); line-height: 1.08; letter-spacing: -2px; }
+h1 span { color: var(--red); }
+.lead { margin: 24px 0; font-size: 17px; }
+/* Ещё два значения с сайта: padding 8px 32px, radius 50px. */
+.source-link { display: inline-flex; gap: 24px; padding: 8px 32px; border: 1px solid var(--text); border-radius: 50px; text-decoration: none; }
+.source-link:hover { background: var(--white); }
+.about { margin-top: 48px; max-width: 370px; }
+.about h2 { font-size: 15px; margin: 0 0 12px; }
+.about p { font-size: 14px; }
+mark { background: var(--white); color: var(--text); padding: 2px 4px; }
+details { border-top: 1px solid var(--white); padding-top: 14px; }
+summary { cursor: pointer; font-size: 14px; }
+
+.calculator { background: var(--white); border-radius: 25px; padding: 28px; min-width: 0; }
+.calculator-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.calculator-heading h2 { font-size: 19px; margin: 0; }
+.status { background: var(--background); border-radius: 25px; padding: 4px 12px; font-size: 11px; }
+.display { background: var(--background); border-radius: 18px; padding: 20px; margin-bottom: 20px; text-align: right; }
+.expression { margin: 0 0 8px; min-height: 21px; font-size: 14px; overflow-wrap: anywhere; }
+.result { display: block; font-size: 38px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.key {
+  min-width: 0;
+  height: 58px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s, background-color 0.3s;
+}
+.secondary { font-size: 18px; }
+#btn_op_clear { color: var(--red); }
+#btn_op_clear:hover { background: var(--red); color: var(--white); }
+.operation { background: var(--text); color: var(--white); }
+.execute { grid-column: span 2; background: var(--primary); color: var(--text); border-radius: 50px; font-weight: 700; }
+/* Цвет hover точно соответствует --button-primary-fill-hover РОЛЬФ.
+   Тёмные цифры на зелёном выбраны для лучшей читаемости. */
+.key:hover { background: var(--primary); color: var(--text); }
+.execute:hover { background: var(--primary-hover); }
+.key:active { transform: scale(0.96); }
+/* Видимая рамка при управлении клавишей Tab. */
+:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 4px; }
+.keyboard-hint { margin: 20px 0 0; text-align: center; }
+.footer { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 24px; border-top: 1px solid var(--white); }
+.footer p { margin: 0; }
+
+/* На узком экране колонки переходят в один столбец. */
+@media (max-width: 850px) {
+  .workspace { grid-template-columns: 1fr; gap: 32px; }
+  .calculator { width: 100%; max-width: 440px; justify-self: center; }
+  .about { margin-top: 28px; }
+  .lab-number { display: none; }
+  .footer { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 440px) {
+  .container { width: calc(100% - 32px); }
+  .header-inner { gap: 12px; min-height: 80px; }
+  .brand { font-size: 24px; }
+  .nav-link { font-size: 12px; padding: 8px; }
+  nav { gap: 0; }
+  .calculator { padding: 20px; }
+  .keypad { gap: 8px; }
+  .result { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+}

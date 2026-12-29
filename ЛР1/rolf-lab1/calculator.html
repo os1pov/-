@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор РОЛЬФ — Осипов Даниил, ИБМ3-54Б</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Для ЛР 1 важны HTML и CSS. Этот файл только добавляет вычисления. -->
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="calculator.html" aria-label="Калькулятор в стиле Рольф">РОЛЬФ<span aria-hidden="true"> /</span></a>
+      <nav aria-label="Навигация по работе">
+        <a class="nav-link" href="#calculator">Калькулятор</a>
+        <a class="nav-link" href="#about">О работе</a>
+      </nav>
+      <span class="lab-number">Лабораторная № 01</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">Веб-технологии <span aria-hidden="true">/</span> HTML и CSS</div>
+    <div class="workspace">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ПРОСТЫЕ РЕШЕНИЯ. ТОЧНЫЙ РЕЗУЛЬТАТ.</p>
+        <h1 id="page-title">Всё начинается<br>с <span>расчёта.</span></h1>
+        <p class="lead">Калькулятор в стилистике РОЛЬФ.<br>Все основные действия — под рукой.</p>
+        <a class="source-link" href="https://www.rolf.ru/" target="_blank" rel="noopener noreferrer">Сайт-источник <span aria-hidden="true">↗</span></a>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">О лабораторной</h2>
+          <p>Цель — <mark>знакомство</mark> с созданием интерфейсов с помощью <mark>HTML</mark> и <mark>CSS</mark>.</p>
+          <details>
+            <summary>Автор работы</summary>
+            <p><strong>Осипов Даниил</strong><br>Группа ИБМ3-54Б</p>
+          </details>
+        </section>
+      </section>
+
+      <!-- Карточка калькулятора: экран и сетка из четырёх столбцов. -->
+      <section class="calculator" id="calculator" aria-labelledby="calc-title">
+        <div class="calculator-heading">
+          <h2 id="calc-title">Калькулятор</h2>
+          <span class="status">Базовый</span>
+        </div>
+        <div class="display">
+          <p class="expression" id="expression">Готов к расчёту</p>
+          <output id="result" class="result" aria-label="Результат" aria-live="polite">0</output>
+        </div>
+        <div class="keypad">
+          <button type="button" id="btn_op_clear" class="key secondary" data-action="clear" aria-label="Очистить">C</button>
+          <button type="button" id="btn_op_sign" class="key secondary" data-action="sign" aria-label="Сменить знак">+/−</button>
+          <button type="button" id="btn_op_percent" class="key secondary" data-action="percent" aria-label="Разделить на сто">%</button>
+          <button type="button" id="btn_op_div" class="key operation" data-operator="÷" aria-label="Разделить">÷</button>
+
+          <button type="button" id="btn_digit_7" class="key" data-digit="7">7</button>
+          <button type="button" id="btn_digit_8" class="key" data-digit="8">8</button>
+          <button type="button" id="btn_digit_9" class="key" data-digit="9">9</button>
+          <button type="button" id="btn_op_mult" class="key operation" data-operator="×" aria-label="Умножить">×</button>
+
+          <button type="button" id="btn_digit_4" class="key" data-digit="4">4</button>
+          <button type="button" id="btn_digit_5" class="key" data-digit="5">5</button>
+          <button type="button" id="btn_digit_6" class="key" data-digit="6">6</button>
+          <button type="button" id="btn_op_minus" class="key operation" data-operator="−" aria-label="Вычесть">−</button>
+
+          <button type="button" id="btn_digit_1" class="key" data-digit="1">1</button>
+          <button type="button" id="btn_digit_2" class="key" data-digit="2">2</button>
+          <button type="button" id="btn_digit_3" class="key" data-digit="3">3</button>
+          <button type="button" id="btn_op_plus" class="key operation" data-operator="+" aria-label="Сложить">+</button>
+
+          <button type="button" id="btn_digit_0" class="key" data-digit="0">0</button>
+          <button type="button" id="btn_digit_dot" class="key" data-action="decimal" aria-label="Десятичная запятая">,</button>
+          <button type="button" id="btn_op_equal" class="key execute" data-action="equals" aria-label="Вычислить">=</button>
+        </div>
+        <p class="keyboard-hint">Можно с клавиатуры: Enter — результат, Esc — сброс</p>
+        <noscript><p>Сейчас показана HTML/CSS-вёрстка. Для вычислений включите JavaScript.</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>ЛР выполнена: <strong>Осипов Даниил</strong> · ИБМ3-54Б</p>
+    <p>Учебная работа · Неофициальная страница</p>
+  </footer>
+</body>
+</html>
